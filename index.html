@@ -352,6 +352,132 @@
             50% { opacity: 0.3; }
         }
 
+        /* Стили для кастомного модального окна */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: modalSlideUp 0.4s ease;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #ffffff, #888888);
+            border-radius: 32px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .modal-title {
+            font-size: 2em;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 15px;
+        }
+
+        .modal-description {
+            font-size: 1.2em;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            font-size: 1.5em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: #ffffff;
+            color: #000000;
+            transform: scale(1.1);
+        }
+
+        .modal-button {
+            background: transparent;
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-button:hover {
+            background: #ffffff;
+            color: #000000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes modalSlideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
         /* Адаптация для мобильных */
         @media (max-width: 1024px) {
             .characters-grid {
@@ -417,6 +543,18 @@
             .character-info {
                 font-size: 0.8em;
             }
+
+            .modal-content {
+                padding: 30px 20px;
+            }
+
+            .modal-title {
+                font-size: 1.5em;
+            }
+
+            .modal-description {
+                font-size: 1em;
+            }
         }
 
         @media (max-width: 480px) {
@@ -452,54 +590,137 @@
     
     <!-- Сетка с квадратами персонажей -->
     <div class="characters-grid">
-        <div class="character-card" onclick="alert('Makoto Kamiyama')">
+        <div class="character-card" onclick="showCharacterInfo('makoto')">
             <div class="character-avatar"></div>
             <div class="character-name">Makoto Kamiyama</div>
-            <div class="character-info">Персонаж</div>
+            <div class="character-info">Нажмите для информации</div>
         </div>
         
-        <div class="character-card" onclick="alert('DSPPR-02')">
+        <div class="character-card" onclick="showCharacterInfo('dsppr')">
             <div class="character-avatar"></div>
             <div class="character-name">DSPPR-02</div>
-            <div class="character-info">Персонаж</div>
+            <div class="character-info">Нажмите для информации</div>
         </div>
         
-        <div class="character-card" onclick="alert('Exper')">
+        <div class="character-card" onclick="showCharacterInfo('exper')">
             <div class="character-avatar"></div>
             <div class="character-name">Exper</div>
-            <div class="character-info">Персонаж</div>
+            <div class="character-info">Нажмите для информации</div>
         </div>
         
-        <div class="character-card" onclick="alert('Hashiro')">
+        <div class="character-card" onclick="showCharacterInfo('hashiro')">
             <div class="character-avatar"></div>
             <div class="character-name">Hashiro</div>
-            <div class="character-info">Персонаж</div>
+            <div class="character-info">Нажмите для информации</div>
         </div>
         
-        <div class="character-card" onclick="alert('Yato Yune')">
+        <div class="character-card" onclick="showCharacterInfo('yato')">
             <div class="character-avatar"></div>
             <div class="character-name">Yato Yune</div>
-            <div class="character-info">Персонаж</div>
+            <div class="character-info">Нажмите для информации</div>
         </div>
         
-        <div class="character-card" onclick="alert('Sigmabrawil')">
+        <div class="character-card" onclick="showCharacterInfo('sigma')">
             <div class="character-avatar"></div>
             <div class="character-name">Sigmabrawil</div>
-            <div class="character-info">Персонаж</div>
+            <div class="character-info">Нажмите для информации</div>
         </div>
         
-        <div class="character-card" onclick="alert('Otoame Koi')">
+        <div class="character-card" onclick="showCharacterInfo('otoame')">
             <div class="character-avatar"></div>
             <div class="character-name">Otoame Koi</div>
-            <div class="character-info">Персонаж</div>
+            <div class="character-info">Нажмите для информации</div>
         </div>
         
-        <div class="character-card" onclick="alert('Chuseibu Noemo')">
+        <div class="character-card" onclick="showCharacterInfo('chuseibu')">
             <div class="character-avatar"></div>
             <div class="character-name">Chuseibu Noemo</div>
-            <div class="character-info">Персонаж</div>
+            <div class="character-info">Нажмите для информации</div>
         </div>
     </div>
-</body>  
 
+    <!-- Модальное окно для отображения информации о персонаже -->
+    <div class="modal" id="characterModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeModal()">✕</div>
+            <div class="modal-title" id="modalTitle"></div>
+            <div class="modal-description" id="modalDescription"></div>
+            <button class="modal-button" onclick="closeModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+        // Функция для отображения информации о персонаже
+        function showCharacterInfo(characterId) {
+            const modal = document.getElementById('characterModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDescription = document.getElementById('modalDescription');
+            
+            // Информация о персонажах
+            const characters = {
+                'makoto': {
+                    name: 'Макото Камияма',
+                    description: 'Макото Камияма - загадочный персонаж с уникальными способностями. Его история окутана тайной, но известно, что он играет важную роль в мире Remnants Of Light.'
+                },
+                'dsppr': {
+                    name: 'ДСППР-02',
+                    description: 'ДСППР-02 - экспериментальный прототип, созданный в секретной лаборатории. Обладает необычными технологическими возможностями и ищет своё место в пост-апокалиптическом мире.'
+                },
+                'exper': {
+                    name: 'Экспер',
+                    description: 'Экспер - опытный выживший, который знает все тонкости жизни в новом мире. Его знания и навыки помогают другим утаулоидам адаптироваться к суровым условиям.'
+                },
+                'hashiro': {
+                    name: 'Хаширо',
+                    description: 'Хаширо - хранитель древних знаний и традиций. Он помнит времена до катастрофы и старается сохранить память о прошлом для будущих поколений.'
+                },
+                'yato': {
+                    name: 'Ято Юне',
+                    description: 'Ято Юне - загадочная личность с двойственным характером. Днём он спокоен и рассудителен, но ночью превращается в опасного охотника.'
+                },
+                'sigma': {
+                    name: 'Сигмабравил',
+                    description: 'Сигмабравил - лидер группы, обладающий харизмой и стратегическим мышлением. Именно он объединил разрозненных утаулоидов в единую группу.'
+                },
+                'otoame': {
+                    name: 'Отоаме Кои',
+                    description: 'Отоаме Кои - мечтатель и художник, который находит красоту даже в разрушенном мире. Его творчество вдохновляет других и напоминает о том, что жизнь продолжается.'
+                },
+                'chuseibu': {
+                    name: 'Чусэйбу Ноэмо',
+                    description: 'Чусэйбу Ноэмо - таинственный странник, который появляется в самые трудные моменты. Никто не знает его истинного происхождения и целей.'
+                }
+            };
+            
+            const character = characters[characterId];
+            
+            if (character) {
+                modalTitle.textContent = character.name;
+                modalDescription.textContent = character.description;
+                modal.classList.add('active');
+            }
+        }
+        
+        // Функция для закрытия модального окна
+        function closeModal() {
+            const modal = document.getElementById('characterModal');
+            modal.classList.remove('active');
+        }
+        
+        // Закрытие модального окна при клике вне его содержимого
+        window.onclick = function(event) {
+            const modal = document.getElementById('characterModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+        
+        // Закрытие по клавише Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>  
 </html>

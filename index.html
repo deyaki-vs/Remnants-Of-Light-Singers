@@ -257,7 +257,6 @@
         .character-avatar {
             width: 80px;
             height: 80px;
-            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
             border-radius: 50%;
             margin-bottom: 20px;
             display: flex;
@@ -265,24 +264,48 @@
             justify-content: center;
             border: 2px solid rgba(255, 255, 255, 0.3);
             transition: all 0.4s ease;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: rgba(255, 255, 255, 0.1);
         }
 
+        /* Специфические иконки для персонажей */
+        .character-card[data-character="makoto"] .character-avatar {
+            background-image: url('MK.jpg');
+        }
+
+        .character-card[data-character="otoame"] .character-avatar {
+            background-image: url('OK.jpg');
+        }
+
+        .character-card[data-character="yato"] .character-avatar {
+            background-image: url('YY.jpg');
+        }
+
+        .character-card[data-character="sigma"] .character-avatar {
+            background-image: url('SB.jpg');
+        }
+
+        /* Запасной вариант для иконок (если изображение не загрузится) */
         .character-avatar::before {
             content: '✦';
             font-size: 2.5em;
             color: rgba(255, 255, 255, 0.6);
             transition: all 0.4s ease;
+            opacity: 0;
+        }
+
+        /* Показываем запасную иконку только если изображение не загрузилось */
+        .character-avatar:not([style*="background-image"])::before,
+        .character-avatar.error::before {
+            opacity: 1;
         }
 
         .character-card:hover .character-avatar {
             border-color: #ffffff;
             transform: scale(1.1);
-            background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
-        }
-
-        .character-card:hover .character-avatar::before {
-            color: #ffffff;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
         }
 
         /* Имя персонажа */
@@ -532,10 +555,6 @@
                 margin-bottom: 15px;
             }
 
-            .character-avatar::before {
-                font-size: 2em;
-            }
-
             .character-name {
                 font-size: 1em;
             }
@@ -590,49 +609,49 @@
     
     <!-- Сетка с квадратами персонажей -->
     <div class="characters-grid">
-        <div class="character-card" onclick="showCharacterInfo('makoto')">
+        <div class="character-card" onclick="showCharacterInfo('makoto')" data-character="makoto">
             <div class="character-avatar"></div>
             <div class="character-name">Makoto Kamiyama</div>
             <div class="character-info">Нажмите для информации</div>
         </div>
         
-        <div class="character-card" onclick="showCharacterInfo('dsppr')">
+        <div class="character-card" onclick="showCharacterInfo('dsppr')" data-character="dsppr">
             <div class="character-avatar"></div>
             <div class="character-name">DSPPR-02</div>
             <div class="character-info">Нажмите для информации</div>
         </div>
         
-        <div class="character-card" onclick="showCharacterInfo('exper')">
+        <div class="character-card" onclick="showCharacterInfo('exper')" data-character="exper">
             <div class="character-avatar"></div>
             <div class="character-name">Exper</div>
             <div class="character-info">Нажмите для информации</div>
         </div>
         
-        <div class="character-card" onclick="showCharacterInfo('hashiro')">
+        <div class="character-card" onclick="showCharacterInfo('hashiro')" data-character="hashiro">
             <div class="character-avatar"></div>
             <div class="character-name">Hashiro</div>
             <div class="character-info">Нажмите для информации</div>
         </div>
         
-        <div class="character-card" onclick="showCharacterInfo('yato')">
+        <div class="character-card" onclick="showCharacterInfo('yato')" data-character="yato">
             <div class="character-avatar"></div>
             <div class="character-name">Yato Yune</div>
             <div class="character-info">Нажмите для информации</div>
         </div>
         
-        <div class="character-card" onclick="showCharacterInfo('sigma')">
+        <div class="character-card" onclick="showCharacterInfo('sigma')" data-character="sigma">
             <div class="character-avatar"></div>
             <div class="character-name">Sigmabrawil</div>
             <div class="character-info">Нажмите для информации</div>
         </div>
         
-        <div class="character-card" onclick="showCharacterInfo('otoame')">
+        <div class="character-card" onclick="showCharacterInfo('otoame')" data-character="otoame">
             <div class="character-avatar"></div>
             <div class="character-name">Otoame Koi</div>
             <div class="character-info">Нажмите для информации</div>
         </div>
         
-        <div class="character-card" onclick="showCharacterInfo('chuseibu')">
+        <div class="character-card" onclick="showCharacterInfo('chuseibu')" data-character="chuseibu">
             <div class="character-avatar"></div>
             <div class="character-name">Chuseibu Noemo</div>
             <div class="character-info">Нажмите для информации</div>
@@ -719,6 +738,19 @@
         document.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 closeModal();
+            }
+        });
+
+        // Обработка ошибок загрузки изображений
+        document.querySelectorAll('.character-avatar').forEach(avatar => {
+            const img = new Image();
+            const bgImage = getComputedStyle(avatar).backgroundImage;
+            if (bgImage && bgImage !== 'none') {
+                const url = bgImage.slice(5, -2);
+                img.src = url;
+                img.onerror = function() {
+                    avatar.classList.add('error');
+                };
             }
         });
     </script>

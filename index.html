@@ -63,6 +63,8 @@
             text-transform: uppercase;
             position: relative;
             overflow: hidden;
+            text-decoration: none;
+            display: inline-block;
         }
 
         .menu-button::before {
@@ -92,6 +94,56 @@
         }
 
         .menu-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Стили для ссылки-кнопки */
+        .menu-link {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #ffffff;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .menu-link::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+            z-index: -1;
+        }
+
+        .menu-link:hover {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        .menu-link:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .menu-link:active {
             transform: translateY(-1px);
         }
 
@@ -519,7 +571,7 @@
                 padding: 0 10px;
             }
 
-            .menu-button {
+            .menu-button, .menu-link {
                 padding: 8px 15px;
                 font-size: 0.9em;
             }
@@ -593,7 +645,8 @@
     <!-- Верхнее меню с кнопками -->
     <div class="top-menu">
         <div class="menu-container">
-            <button class="menu-button" onclick="alert('Меню сайта')">Меню</button>
+            <!-- Кнопка Меню теперь ссылается на сайт Remnants-Of-Light -->
+            <a href="https://deyaki-vs.github.io/Remnants-Of-Light/" class="menu-link">Меню</a>
             <button class="menu-button" onclick="alert('Певцы и исполнители')">Певцы</button>
             <button class="menu-button" onclick="alert('Условия согласия')">Условия Согласия</button>
         </div>
